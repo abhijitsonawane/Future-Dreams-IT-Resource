@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Dreams IT Resource | School Digital Administration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --dark: #0F172A;
+    --dark2: #1E293B;
+    --blue: #2563EB;
+    --green: #22C55E;
+    --white: #FFFFFF;
+    --light: #F8FAFC;
+    --blue-light: #3B82F6;
+    --blue-glow: rgba(37,99,235,0.25);
+    --green-glow: rgba(34,197,94,0.2);
+    --slate: #64748B;
+    --slate-light: #94A3B8;
+    --border: rgba(255,255,255,0.08);
+    --card-bg: rgba(30,41,59,0.6);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Sora', 'Noto Sans Devanagari', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--blue);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(37,99,235,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transition: all 0.1s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Loading Screen */
+  #loader {
+    position: fixed; inset: 0;
+    background: var(--dark);
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
+    transition: opacity 0.6s ease, visibility 0.6s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .loader-logo span { color: var(--blue); }
+  .loader-bar {
+    width: 200px; height: 2px;
+    background: var(--dark2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .loader-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    border-radius: 99px;
+    animation: loadFill 1.8s ease forwards;
+  }
+  @keyframes loadFill { to { width: 100%; } }
+
+  /* Particles */
+  #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  canvas { display: block; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 5%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    background: rgba(15,23,42,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--blue), #7C3AED);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--slate-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--blue);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    transition: all 0.2s !important;
+    box-shadow: 0 0 20px var(--blue-glow);
+  }
+  .nav-cta:hover { background: var(--blue-light) !important; transform: translateY(-1px); box-shadow: 0 0 30px var(--blue-glow) !important; }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.76,0,0.24,1);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .mobile-menu a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 5% 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37,99,235,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(34,197,94,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 20% 90%, rgba(124,58,237,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(37,99,235,0.12);
+    border: 1px solid rgba(37,99,235,0.3);
+    color: var(--blue-light);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: 'Noto Sans Devanagari', 'Sora', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, #60A5FA 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--slate-light);
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto 40px;
+    animation: fadeDown 0.8s ease 0.6s both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.8s ease 0.8s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue) 0%, #7C3AED 100%);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.4);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(37,99,235,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+  .btn-wa {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+  }
+  .btn-wa:hover { box-shadow: 0 16px 48px rgba(37,211,102,0.45); }
+
+  /* Floating shapes */
+  .float-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    animation: floatY 8s ease-in-out infinite;
+  }
+  .fs1 { width: 350px; height: 350px; background: rgba(37,99,235,0.08); top: 10%; left: -5%; animation-delay: 0s; }
+  .fs2 { width: 250px; height: 250px; background: rgba(34,197,94,0.07); bottom: 15%; right: -5%; animation-delay: 3s; }
+  .fs3 { width: 180px; height: 180px; background: rgba(124,58,237,0.09); top: 50%; right: 10%; animation-delay: 1.5s; }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hero Stats */
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+    animation: fadeDown 0.8s ease 1s both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue-light), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .hero-stat-label { font-size: 0.78rem; color: var(--slate-light); font-weight: 500; margin-top: 4px; }
+
+  /* SECTION BASE */
+  section { position: relative; z-index: 1; }
+  .section-pad { padding: 100px 5%; }
+  .section-center { text-align: center; }
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--blue-light);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: var(--slate-light);
+    line-height: 1.7;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* TRUST SECTION */
+  .trust-section {
+    background: var(--dark);
+    padding: 60px 5%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .trust-card {
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+    overflow: hidden;
+  }
+  .trust-card:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .trust-card:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+  .trust-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--blue-glow), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .trust-card:hover::before { opacity: 1; }
+  .trust-card:hover { transform: translateY(-4px); border-color: rgba(37,99,235,0.3); }
+  .trust-num {
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue-light), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .trust-label { font-size: 0.85rem; color: var(--slate-light); font-weight: 500; line-height: 1.4; }
+
+  /* SERVICES */
+  .services-section {
+    background: linear-gradient(180deg, var(--dark) 0%, rgba(15,23,42,0.95) 100%);
+    padding: 100px 5%;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 60px auto 0;
+  }
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    backdrop-filter: blur(20px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(37,99,235,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { transform: translateY(-8px); border-color: rgba(37,99,235,0.4); box-shadow: 0 24px 64px rgba(37,99,235,0.15); }
+  .service-card:hover::before, .service-card:hover::after { opacity: 1; }
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .service-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.01em;
+  }
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--slate-light);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+  .service-arrow {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+
+  /* Service icon colors */
+  .sc-blue { background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(37,99,235,0.05)); border: 1px solid rgba(37,99,235,0.2); }
+  .sc-green { background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(34,197,94,0.05)); border: 1px solid rgba(34,197,94,0.2); }
+  .sc-purple { background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(124,58,237,0.05)); border: 1px solid rgba(124,58,237,0.2); }
+  .sc-orange { background: linear-gradient(135deg, rgba(249,115,22,0.2), rgba(249,115,22,0.05)); border: 1px solid rgba(249,115,22,0.2); }
+  .sc-cyan { background: linear-gradient(135deg, rgba(6,182,212,0.2), rgba(6,182,212,0.05)); border: 1px solid rgba(6,182,212,0.2); }
+  .sc-rose { background: linear-gradient(135deg, rgba(244,63,94,0.2), rgba(244,63,94,0.05)); border: 1px solid rgba(244,63,94,0.2); }
+  .sc-amber { background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05)); border: 1px solid rgba(245,158,11,0.2); }
+
+  /* BENEFITS */
+  .benefits-section {
+    background: linear-gradient(135deg, rgba(15,23,42,1) 0%, rgba(30,41,59,0.5) 100%);
+    padding: 100px 5%;
+  }
+  .benefits-container {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .benefits-visual {
+    position: relative;
+  }
+  .benefits-main-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+  }
+  .benefits-main-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(37,99,235,0.06), rgba(34,197,94,0.03));
+    pointer-events: none;
+  }
+  .benefits-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .chart-row { display: flex; align-items: center; gap: 12px; }
+  .chart-label { font-size: 0.8rem; color: var(--slate-light); width: 120px; flex-shrink: 0; text-align: right; }
+  .chart-bar-wrap { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+  .chart-bar { height: 100%; border-radius: 99px; transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1); width: 0; }
+  .chart-bar.blue { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+  .chart-bar.green { background: linear-gradient(90deg, var(--green), #86EFAC); }
+  .chart-pct { font-size: 0.78rem; font-weight: 700; color: var(--white); width: 36px; }
+
+  .benefits-float-card {
+    position: absolute;
+    right: -20px; bottom: -20px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 16px;
+    padding: 16px 20px;
+    backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: floatY 6s ease-in-out infinite;
+  }
+  .benefits-float-icon { font-size: 1.5rem; }
+  .benefits-float-text { font-size: 0.8rem; }
+  .benefits-float-text strong { display: block; color: var(--green); font-size: 1.1rem; }
+
+  .benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .benefit-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .benefit-item:hover { border-color: rgba(37,99,235,0.3); transform: translateX(4px); }
+  .benefit-icon-wrap {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(37,99,235,0.05));
+    border: 1px solid rgba(37,99,235,0.2);
+  }
+  .benefit-text h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .benefit-text p { font-size: 0.82rem; color: var(--slate-light); line-height: 1.5; }
+
+  /* PROCESS */
+  .process-section {
+    background: var(--dark);
+    padding: 100px 5%;
+  }
+  .process-timeline {
+    max-width: 900px;
+    margin: 60px auto 0;
+    position: relative;
+  }
+  .process-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--blue), var(--green), transparent);
+    transform: translateX(-50%);
+  }
+  .process-step {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  .process-step:last-child { margin-bottom: 0; }
+  .process-step:nth-child(even) .step-content { order: 3; }
+  .process-step:nth-child(even) .step-empty { order: 1; }
+  .step-content {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    backdrop-filter: blur(20px);
+    transition: all 0.3s ease;
+  }
+  .step-content:hover { border-color: rgba(37,99,235,0.4); transform: scale(1.02); box-shadow: 0 16px 48px rgba(37,99,235,0.1); }
+  .step-num {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #7C3AED);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.2), 0 0 30px var(--blue-glow);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .step-empty {}
+  .step-icon { font-size: 2rem; margin-bottom: 12px; }
+  .step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+  .step-desc { font-size: 0.82rem; color: var(--slate-light); line-height: 1.6; }
+  .step-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37,99,235,0.1);
+    border: 1px solid rgba(37,99,235,0.2);
+    color: var(--blue-light);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* FOUNDER */
+  .founder-section {
+    background: linear-gradient(135deg, rgba(37,99,235,0.03) 0%, rgba(124,58,237,0.03) 100%);
+    padding: 100px 5%;
+    border-top: 1px solid var(--border);
+  }
+  .founder-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .founder-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+  }
+  .founder-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(124,58,237,0.1));
+    pointer-events: none;
+  }
+  .founder-avatar {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #7C3AED);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 auto 20px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.2), 0 8px 32px rgba(37,99,235,0.3);
+  }
+  .founder-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .founder-qual {
+    font-size: 0.82rem;
+    color: var(--blue-light);
+    font-weight: 600;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .founder-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .founder-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--slate-light);
+  }
+  .founder-contact {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .founder-contact a {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .fc-phone { background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.3); color: var(--blue-light); }
+  .fc-wa { background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); color: var(--green); }
+  .founder-contact a:hover { transform: scale(1.15); }
+
+  .founder-info h2 {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .founder-info p {
+    font-size: 0.95rem;
+    color: var(--slate-light);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .founder-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .fstat {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+  }
+  .fstat-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue-light), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .fstat-label { font-size: 0.72rem; color: var(--slate-light); margin-top: 4px; }
+
+  /* WHY US */
+  .whyus-section {
+    background: var(--dark2);
+    padding: 100px 5%;
+  }
+  .compare-grid {
+    max-width: 900px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .compare-card {
+    border-radius: var(--radius);
+    padding: 36px;
+    border: 1px solid var(--border);
+  }
+  .compare-bad {
+    background: rgba(239,68,68,0.05);
+    border-color: rgba(239,68,68,0.15);
+  }
+  .compare-good {
+    background: rgba(34,197,94,0.05);
+    border-color: rgba(34,197,94,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .compare-good::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(34,197,94,0.06), transparent);
+  }
+  .compare-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .compare-header-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .compare-header h3 { font-size: 1.05rem; font-weight: 700; }
+  .compare-list { display: flex; flex-direction: column; gap: 14px; }
+  .compare-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--slate-light);
+  }
+  .compare-list-item .ci {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+  .ci-red { background: rgba(239,68,68,0.15); color: #EF4444; }
+  .ci-green { background: rgba(34,197,94,0.15); color: var(--green); }
+
+  /* FAQ */
+  .faq-section {
+    background: var(--dark);
+    padding: 100px 5%;
+  }
+  .faq-container {
+    max-width: 750px;
+    margin: 60px auto 0;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-item:first-child { border-top: 1px solid var(--border); }
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    gap: 20px;
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .faq-q:hover { color: var(--blue-light); }
+  .faq-icon {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+  .faq-item.open .faq-icon { background: rgba(37,99,235,0.2); border-color: rgba(37,99,235,0.4); transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    font-size: 0.88rem;
+    color: var(--slate-light);
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+
+  /* CONTACT */
+  .contact-section {
+    background: linear-gradient(135deg, rgba(37,99,235,0.04) 0%, rgba(30,41,59,1) 100%);
+    padding: 100px 5%;
+    border-top: 1px solid var(--border);
+  }
+  .contact-container {
+    max-width: 1100px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .contact-info p { font-size: 0.9rem; color: var(--slate-light); line-height: 1.7; margin-bottom: 32px; }
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.2s;
+  }
+  .contact-detail:hover { border-color: rgba(37,99,235,0.4); transform: translateX(4px); }
+  .contact-detail-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .cdi-blue { background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.3); }
+  .cdi-green { background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); }
+  .contact-detail-text { font-size: 0.82rem; color: var(--slate-light); }
+  .contact-detail-text strong { display: block; font-size: 0.95rem; color: var(--white); margin-bottom: 2px; }
+
+  .contact-form {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(20px);
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--slate-light);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s;
+    resize: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: rgba(37,99,235,0.5);
+    background: rgba(37,99,235,0.04);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(148,163,184,0.5); }
+  .form-error { color: #EF4444; font-size: 0.75rem; margin-top: 6px; display: none; }
+  .form-group.error input,
+  .form-group.error textarea { border-color: rgba(239,68,68,0.5); }
+  .form-group.error .form-error { display: block; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue) 0%, #7C3AED 100%);
+    color: var(--white);
+    border: none;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.3);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(37,99,235,0.4); }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 32px;
+  }
+  .form-success .fs-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .form-success h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+  .form-success p { font-size: 0.88rem; color: var(--slate-light); }
+
+  /* FLOATING WA BUTTON */
+  .wa-float {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 9000;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: var(--white);
+    padding: 14px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+  .wa-float::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    transform: scale(0);
+    border-radius: 50px;
+    transition: transform 0.4s;
+  }
+  .wa-float:hover::before { transform: scale(1); }
+  .wa-float:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(37,211,102,0.5); }
+  .wa-float-icon { font-size: 1.3rem; animation: wa-bounce 2s infinite; }
+  @keyframes wa-bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 60px 5% 40px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .footer-brand .nav-logo { margin-bottom: 16px; }
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: var(--slate-light);
+    line-height: 1.7;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    margin-bottom: 20px;
+  }
+  .footer-col h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-bottom: 16px; }
+  .footer-col a {
+    display: block;
+    color: var(--slate-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--slate);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-social { display: flex; gap: 10px; }
+  .footer-social a {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    color: var(--slate-light);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .footer-social a:hover { background: rgba(37,99,235,0.2); border-color: rgba(37,99,235,0.4); color: var(--white); }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+  .reveal-delay-6 { transition-delay: 0.6s; }
+
+  /* GRADIENT TEXT */
+  .gradient-text {
+    background: linear-gradient(135deg, #60A5FA 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust-card:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+    .trust-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+    .benefits-container { grid-template-columns: 1fr; gap: 40px; }
+    .founder-container { grid-template-columns: 1fr; gap: 40px; }
+    .contact-container { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero h1 { font-size: clamp(1.6rem, 6vw, 2.6rem); }
+    .process-line { display: none; }
+    .process-step { grid-template-columns: 1fr; gap: 0; }
+    .process-step:nth-child(even) .step-content { order: unset; }
+    .process-step:nth-child(even) .step-empty { display: none; }
+    .step-empty { display: none; }
+    .step-num { margin: 0 0 12px 0; width: 50px; height: 50px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .trust-card:first-child, .trust-card:last-child { border-radius: 0; }
+    .trust-card:nth-child(1) { border-radius: var(--radius) 0 0 0; }
+    .trust-card:nth-child(2) { border-radius: 0 var(--radius) 0 0; }
+    .trust-card:nth-child(3) { border-radius: 0 0 0 var(--radius); }
+    .trust-card:nth-child(4) { border-radius: 0 0 var(--radius) 0; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .founder-stats { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .hero-btns { flex-direction: column; align-items: center; }
+    .trust-grid { grid-template-columns: 1fr; }
+    .trust-card:nth-child(n) { border-radius: 0; }
+    .trust-card:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+    .trust-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+    .services-grid { grid-template-columns: 1fr; }
+    .wa-float span.wa-text { display: none; }
+    .wa-float { padding: 14px; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+  .hero-video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:.15;
+z-index:-2;
+}
+.mouse-glow{
+position:fixed;
+width:500px;
+height:500px;
+border-radius:50%;
+background:radial-gradient(circle,
+rgba(37,99,235,.25),
+transparent 70%);
+pointer-events:none;
+z-index:1;
+filter:blur(60px);
+}
+.service-card{
+transform-style:preserve-3d;
+transition:.4s;
+}
+
+.service-card:hover{
+transform:
+perspective(1000px)
+rotateX(8deg)
+rotateY(-8deg)
+translateY(-10px);
+}
+.hero-features{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.hero-feature{
+padding:10px 18px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:50px;
+font-size:.9rem;
+font-weight:600;
+color:white;
+}
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(
+        135deg,
+        rgba(10,15,35,.85),
+        rgba(20,30,60,.75),
+        rgba(0,180,255,.20)
+    );
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo"><img src="logo.png" width="600" height="350"></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- Particles Canvas -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="logo.png" width="280"></div>
+
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">सेवा</a></li>
+    <li><a href="#benefits">फायदे</a></li>
+    <li><a href="#process">प्रक्रिया</a></li>
+    <li><a href="#founder">संस्थापक</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">संपर्क करा</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">सेवा</a>
+  <a href="#benefits" onclick="closeMobile()">फायदे</a>
+  <a href="#process" onclick="closeMobile()">प्रक्रिया</a>
+  <a href="#founder" onclick="closeMobile()">संस्थापक</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#contact" onclick="closeMobile()">संपर्क करा</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <video autoplay muted loop playsinline class="hero-video">
+  <source src="video.mp4" type="video/mp4">
+</video>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="float-shape fs1"></div>
+  <div class="float-shape fs2"></div>
+  <div class="float-shape fs3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      School IT Consultant
+    </div>
+<h1 class="hero-title">
+  आपण शिक्षणावर लक्ष केंद्रित करा,
+  <span>डिजिटल प्रशासन आम्ही सांभाळतो.</span>
+</h1>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">
+        📋 मोफत सल्लामसलत
+      </a>
+      <a href="https://wa.me/919689827518" target="_blank" class="btn-primary btn-wa">
+        💬 WhatsApp वर संपर्क
+      </a>
+    </div>
+    
+    </div>
+  </div>
+</section>
+
+<!-- TRUST SECTION -->
+<div class="trust-section">
+  <div class="trust-grid">
+    <div class="trust-card reveal">
+      <span class="trust-num">100%</span>
+      <div class="trust-label">🔒 Data<br>Confidentiality</div>
+    </div>
+    <div class="trust-card reveal reveal-delay-1">
+      <span class="trust-num">24/7</span>
+      <div class="trust-label">🛟 Support<br>Available</div>
+    </div>
+    <div class="trust-card reveal reveal-delay-2">
+      <span class="trust-num">A–Z</span>
+      <div class="trust-label">📚 School<br>Management</div>
+    </div>
+    <div class="trust-card reveal reveal-delay-3">
+      <span class="trust-num">🌐</span>
+      <div class="trust-label">Remote<br>Service Available</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<section class="services-section" id="services">
+  <div class="section-center">
+    <div class="section-eyebrow reveal">आमच्या सेवा</div>
+    <h2 class="section-title reveal reveal-delay-1">शाळेसाठी <span class="gradient-text">Complete Digital</span><br>Management Solution</h2>
+    <p class="section-subtitle reveal reveal-delay-2">एकाच छताखाली सर्व शाळा प्रशासन सेवा — डिजिटल, जलद आणि विश्वसनीय.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon sc-blue">🎓</div>
+      <div class="service-title">Student Management</div>
+      <div class="service-desc">विद्यार्थ्यांचे प्रवेश, हजेरी, प्रगती पत्रक आणि संपूर्ण डिजिटल नोंद व्यवस्थापन.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon sc-green">🪪</div>
+      <div class="service-title">APAAR ID</div>
+      <div class="service-desc">Academic Bank of Credits — प्रत्येक विद्यार्थ्यासाठी APAAR ID नोंदणी आणि व्यवस्थापन.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon sc-purple">💰</div>
+      <div class="service-title">Scholarship Management</div>
+      <div class="service-desc">MahaDBT, EBC, OBC, SC/ST सर्व प्रकारच्या शिष्यवृत्ती अर्ज आणि Renewal प्रक्रिया.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-icon sc-orange">📊</div>
+      <div class="service-title">UDISE+</div>
+      <div class="service-desc">Unified District Information System — अचूक डेटा भरणे, Update आणि Submission.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-5">
+      <div class="service-icon sc-cyan">⭐</div>
+      <div class="service-title">SQAAF</div>
+      <div class="service-desc">School Quality Assessment Framework — Documentation आणि मूल्यमापन तयारी.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-6">
+      <div class="service-icon sc-rose">🛡️</div>
+      <div class="service-title">Student Safety</div>
+      <div class="service-desc">विद्यार्थी सुरक्षा नोंदणी, Emergency Contact, Safety Audit दस्तऐवज.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon sc-amber">🍱</div>
+      <div class="service-title">PM POSHAN</div>
+      <div class="service-desc">Mid-Day Meal Scheme — पोषण नोंदी, Beneficiary Management, Monthly Reports.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon sc-blue">📋</div>
+      <div class="service-title">RTE</div>
+      <div class="service-desc">Right to Education — प्रवेश प्रक्रिया, नोंदी, Compliance आणि अहवाल.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon sc-green">💼</div>
+      <div class="service-title">Shalarth</div>
+      <div class="service-desc">शिक्षक वेतन, Leave Management, Service Book — संपूर्ण Shalarth Portal व्यवस्थापन.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-icon sc-purple">📝</div>
+      <div class="service-title">Exam & Result Management</div>
+      <div class="service-desc">परीक्षा वेळापत्रक, प्रश्नपत्रिका, निकाल प्रक्रिया आणि Progress Reports.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-5">
+      <div class="service-icon sc-orange">🏫</div>
+      <div class="service-title">School Recognition</div>
+      <div class="service-desc">शाळा मान्यता नूतनीकरण, Grant मंजुरी, No-Objection Certificate प्रक्रिया.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-6">
+      <div class="service-icon sc-cyan">📁</div>
+      <div class="service-title">Documentation</div>
+      <div class="service-desc">सर्व प्रकारची शाळा कागदपत्रे — Digitization, Filing, Annual Records.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon sc-rose">🌐</div>
+      <div class="service-title">Website Development</div>
+      <div class="service-desc">शाळेसाठी Professional Website — Mobile-Friendly, SEO Optimized, Modern Design.</div>
+      <div class="service-arrow">→</div>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon sc-amber">🎓</div>
+      <div class="service-title">LC Portal</div>
+      <div class="service-desc">Leaving Certificate Online Portal — Digital Issue, Verification, Archive System.</div>
+      <div class="service-arrow">→</div>
+    </div>
+    <!-- Software Development -->
+<div class="service-card reveal reveal-delay-3">
+  <div class="service-icon sc-blue">💻</div>
+  <div class="service-title">Software Development</div>
+  <div class="service-desc">
+    School ERP, Management Software,
+    Custom Business Software,
+    Automation Systems आणि Desktop Applications Development.
+  </div>
+  <div class="service-arrow">→</div>
+</div>
+
+<!-- Website Development -->
+<div class="service-card reveal reveal-delay-4">
+  <div class="service-icon sc-green">🌐</div>
+  <div class="service-title">Website Development</div>
+  <div class="service-desc">
+    Professional Business Websites,
+    School Websites,
+    Landing Pages,
+    Portfolio Websites,
+    SEO Optimized Solutions.
+  </div>
+  <div class="service-arrow">→</div>
+</div>
+
+<!-- Mobile App Development -->
+<div class="service-card reveal reveal-delay-5">
+  <div class="service-icon sc-purple">📱</div>
+  <div class="service-title">Mobile App Development</div>
+  <div class="service-desc">
+    Android Apps,
+    School Apps,
+    Business Apps,
+    Customer Service Apps
+    आणि Custom Mobile Solutions.
+  </div>
+  <div class="service-arrow">→</div>
+</div>
+
+  </div>
+</section>
+
+<!-- BENEFITS SECTION -->
+<section class="benefits-section" id="benefits">
+  <div class="section-center">
+    <div class="section-eyebrow reveal">का निवडावे आम्हाला</div>
+    <h2 class="section-title reveal reveal-delay-1">शाळेसाठी <span class="gradient-text">मापन करण्यायोग्य</span><br>परिणाम</h2>
+  </div>
+  <div class="benefits-container">
+    <div class="benefits-visual reveal-left">
+      <div class="benefits-main-card">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:24px;color:var(--slate-light);">📈 Performance Improvement</h3>
+        <div class="benefits-chart">
+          <div class="chart-row">
+            <span class="chart-label">Principal Load</span>
+            <div class="chart-bar-wrap"><div class="chart-bar blue" data-width="85"></div></div>
+            <span class="chart-pct">85%↓</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">Teacher Productivity</span>
+            <div class="chart-bar-wrap"><div class="chart-bar green" data-width="90"></div></div>
+            <span class="chart-pct">90%↑</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">Doc Readiness</span>
+            <div class="chart-bar-wrap"><div class="chart-bar blue" data-width="100"></div></div>
+            <span class="chart-pct">100%</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">Compliance</span>
+            <div class="chart-bar-wrap"><div class="chart-bar green" data-width="95"></div></div>
+            <span class="chart-pct">95%↑</span>
+          </div>
+          <div class="chart-row">
+            <span class="chart-label">Data Security</span>
+            <div class="chart-bar-wrap"><div class="chart-bar blue" data-width="100"></div></div>
+            <span class="chart-pct">100%</span>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-float-card">
+        <span class="benefits-float-icon">✅</span>
+        <div class="benefits-float-text">
+          <strong>Inspection Ready</strong>
+          Always Prepared
+        </div>
+      </div>
+    </div>
+    <div class="benefits-list">
+      <div class="benefit-item reveal reveal-delay-1">
+        <div class="benefit-icon-wrap">📉</div>
+        <div class="benefit-text">
+          <h4>मुख्याध्यापकांचा कार्यभार कमी</h4>
+          <p>प्रशासकीय कामे आम्ही सांभाळतो, Principal शाळेच्या गुणवत्तेवर लक्ष केंद्रित करू शकतात.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-2">
+        <div class="benefit-icon-wrap">📈</div>
+        <div class="benefit-text">
+          <h4>शिक्षकांची उत्पादकता वाढ</h4>
+          <p>Digital Records मुळे शिक्षकांचा वेळ Teaching साठी उपलब्ध होतो.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-3">
+        <div class="benefit-icon-wrap">📂</div>
+        <div class="benefit-text">
+          <h4>दस्तऐवजीकरण सज्जता</h4>
+          <p>कोणत्याही Inspection साठी सर्व documents तयार — कधीही, कुठूनही.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-4">
+        <div class="benefit-icon-wrap">🔐</div>
+        <div class="benefit-text">
+          <h4>सुरक्षित डेटा व्यवस्थापन</h4>
+          <p>विद्यार्थ्यांची माहिती 100% सुरक्षित — Encrypted Storage आणि Confidential Handling.</p>
+        </div>
+      </div>
+      <div class="benefit-item reveal reveal-delay-5">
+        <div class="benefit-icon-wrap">🌐</div>
+        <div class="benefit-text">
+          <h4>Remote सेवा उपलब्ध</h4>
+          <p>महाराष्ट्रातील कोणत्याही शाळेसाठी — Online / Remote Support 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS SECTION -->
+<section class="process-section" id="process">
+  <div class="section-center">
+    <div class="section-eyebrow reveal">कार्यपद्धती</div>
+    <h2 class="section-title reveal reveal-delay-1">आमची <span class="gradient-text">4-Step</span> प्रक्रिया</h2>
+    <p class="section-subtitle reveal reveal-delay-2">सोप्या पद्धतीने, जलद आणि प्रभावीपणे — शाळेचे संपूर्ण डिजिटल रूपांतर.</p>
+  </div>
+  <div class="process-timeline">
+    <div class="process-line"></div>
+
+    <div class="process-step">
+      <div class="step-content reveal-left">
+        <div class="step-tag">Step 01</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">School Assessment</div>
+        <div class="step-desc">शाळेची सध्याची स्थिती, आवश्यकता आणि Compliance Gap यांचे मूल्यांकन. Free Consultation Call.</div>
+      </div>
+      <div class="step-num reveal">1</div>
+      <div class="step-empty"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-empty"></div>
+      <div class="step-num reveal">2</div>
+      <div class="step-content reveal-right">
+        <div class="step-tag">Step 02</div>
+        <div class="step-icon">📄</div>
+        <div class="step-title">Documentation Collection</div>
+        <div class="step-desc">आवश्यक कागदपत्रे, डेटा आणि माहिती संकलन — Secure Channel द्वारे.</div>
+      </div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-content reveal-left">
+        <div class="step-tag">Step 03</div>
+        <div class="step-icon">⚙️</div>
+        <div class="step-title">Digital Processing</div>
+        <div class="step-desc">Portal Registration, Data Entry, Compliance Filing — सर्व Portals वर Professional Processing.</div>
+      </div>
+      <div class="step-num reveal">3</div>
+      <div class="step-empty"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-empty"></div>
+      <div class="step-num reveal">4</div>
+      <div class="step-content reveal-right">
+        <div class="step-tag">Step 04</div>
+        <div class="step-icon">🔄</div>
+        <div class="step-title">Regular Support</div>
+        <div class="step-desc">Ongoing Maintenance, Updates आणि Compliance Support — नेहमी आपल्या पाठीशी.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOUNDER SECTION -->
+<section class="founder-section" id="founder">
+  <div class="section-center">
+    <div class="section-eyebrow reveal">संस्थापक</div>
+    <h2 class="section-title reveal reveal-delay-1">तुमच्यासाठी <span class="gradient-text">समर्पित</span> तज्ञ</h2>
+  </div>
+  <div class="founder-container" style="margin-top:60px;">
+    <div class="founder-card reveal-left">
+<img src="abhijit.jpg" class="founder-photo">
+      <div class="founder-name">Abhijit Sonawane</div>
+      <div class="founder-qual">B.E. Computer Engineering</div>
+      <div class="founder-tags">
+        <span class="founder-tag">🎨 UI/UX Specialist</span>
+        <span class="founder-tag">💻 Web Developer</span>
+        <span class="founder-tag">🏫 School Admin Consultant</span>
+      </div>
+      <div class="founder-contact">
+        <a href="tel:9689827518" class="fc-phone">📞</a>
+        <a href="https://wa.me/919689827518" target="_blank" class="fc-wa">💬</a>
+      </div>
+    </div>
+    <div class="founder-info reveal-right">
+      <h2>शाळांसाठी <span class="gradient-text">IT Expert</span><br>जो खरोखर समजतो</h2>
+      <p>Abhijit Sonawane हे B.E. Computer Engineering पदवीधर असून त्यांना UI/UX Design, Web Development आणि School Digital Administration मध्ये व्यापक अनुभव आहे.</p>
+      <p>महाराष्ट्रातील शाळांच्या डिजिटल गरजा समजून घेऊन त्यांनी Future Dreams IT Resource स्थापन केले — शाळांना Technology सहज, परवडणारी आणि प्रभावी बनवण्यासाठी.</p>
+<div class="hero-features">
+
+<div class="hero-feature">
+📚 UDISE+ Expert
+</div>
+
+<div class="hero-feature">
+🎓 APAAR ID Support
+</div>
+
+<div class="hero-feature">
+🏆 Scholarship Management
+</div>
+
+<div class="hero-feature">
+🛡️ School Compliance
+</div>
+
+</div>
+      <div class="founder-stats">
+        <div class="fstat">
+          <span class="fstat-num" data-count="50">0</span>
+          <div class="fstat-label">Schools Served</div>
+        </div>
+        <div class="fstat">
+          <span class="fstat-num" data-count="14">0</span>
+          <div class="fstat-label">Services</div>
+        </div>
+        <div class="fstat">
+          <span class="fstat-num" data-count="100">0</span>
+          <div class="fstat-label">% Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US SECTION -->
+<section class="whyus-section" id="whyus">
+  <div class="section-center">
+    <div class="section-eyebrow reveal">तुलना</div>
+    <h2 class="section-title reveal reveal-delay-1">इतर vs <span class="gradient-text">Future Dreams IT</span></h2>
+    <p class="section-subtitle reveal reveal-delay-2">फरक स्पष्ट आहे — आम्ही केवळ सेवा देत नाही, शाळेचे Digital Partner बनतो.</p>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-card compare-bad reveal-left">
+      <div class="compare-header">
+        <div class="compare-header-icon" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);">❌</div>
+        <h3 style="color:#EF4444;">इतर Providers</h3>
+      </div>
+      <div class="compare-list">
+        <div class="compare-list-item"><span class="ci ci-red">✗</span> एक-वेळ काम, नंतर Support नाही</div>
+        <div class="compare-list-item"><span class="ci ci-red">✗</span> Government Portals ची माहिती नाही</div>
+        <div class="compare-list-item"><span class="ci ci-red">✗</span> Remote Service उपलब्ध नाही</div>
+        <div class="compare-list-item"><span class="ci ci-red">✗</span> Data Security चा अभाव</div>
+        <div class="compare-list-item"><span class="ci ci-red">✗</span> Compliance Update नाही</div>
+        <div class="compare-list-item"><span class="ci ci-red">✗</span> जास्त खर्च, कमी Results</div>
+      </div>
+    </div>
+    <div class="compare-card compare-good reveal-right">
+      <div class="compare-header">
+        <div class="compare-header-icon" style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);">✅</div>
+        <h3 style="color:var(--green);">Future Dreams IT Resource</h3>
+      </div>
+      <div class="compare-list">
+        <div class="compare-list-item"><span class="ci ci-green">✓</span> 24/7 Ongoing Support</div>
+        <div class="compare-list-item"><span class="ci ci-green">✓</span> All Maharashtra School Portals Expert</div>
+        <div class="compare-list-item"><span class="ci ci-green">✓</span> 100% Remote Service Anywhere</div>
+        <div class="compare-list-item"><span class="ci ci-green">✓</span> Completely Secure & Confidential</div>
+        <div class="compare-list-item"><span class="ci ci-green">✓</span> Regular Compliance Updates</div>
+        <div class="compare-list-item"><span class="ci ci-green">✓</span> Affordable & Result-Oriented</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section" id="faq">
+  <div class="section-center">
+    <div class="section-eyebrow reveal">FAQ</div>
+    <h2 class="section-title reveal reveal-delay-1">वारंवार विचारले जाणारे <span class="gradient-text">प्रश्न</span></h2>
+  </div>
+  <div class="faq-container reveal">
+    <div class="faq-item">
+      <div class="faq-q">UDISE+ साठी तुम्ही काय मदत करता? <span class="faq-icon">+</span></div>
+      <div class="faq-a">आम्ही UDISE+ Portal वर संपूर्ण Data Entry, Update, Correction आणि Annual Submission करतो. School Profile, Teacher Data, Infrastructure, Enrollment — सर्व Section आम्ही Handle करतो. Deadline पूर्वी Accurate Submission ही आमची Guarantee आहे.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Scholarship Management मध्ये कोणकोणत्या Schemes cover होतात? <span class="faq-icon">+</span></div>
+      <div class="faq-a">MahaDBT Portal वरील सर्व Scholarships — EBC, OBC Scholarship, SC/ST Post-Matric, Minority Scholarship, Rajarshi Shahu Scholarship आणि इतर State/Central Scholarships. Fresh Application पासून Renewal पर्यंत सर्व Process आम्ही करतो.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Remote Support कसे काम करते? <span class="faq-icon">+</span></div>
+      <div class="faq-a">आम्ही WhatsApp, Phone, Email आणि Remote Desktop (AnyDesk/TeamViewer) द्वारे काम करतो. आपण Maharashtra मध्ये कुठेही असलात तरी आम्ही Online सेवा देतो. प्रत्यक्ष भेट आवश्यक नाही — सर्व काम Digitally होते.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">विद्यार्थ्यांची माहिती किती सुरक्षित आहे? <span class="faq-icon">+</span></div>
+      <div class="faq-a">आम्ही 100% Confidentiality चे पालन करतो. कोणतीही माहिती तृतीय पक्षाला दिली जात नाही. सर्व Data Encrypted आणि Password Protected ठेवला जातो. NDA (Non-Disclosure Agreement) उपलब्ध आहे.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Documentation Services मध्ये नक्की काय येते? <span class="faq-icon">+</span></div>
+      <div class="faq-a">शाळेची सर्व कागदपत्रे — Admission Register, Attendance, Service Book, Grants Files, Inspection Files, Annual Reports, Government Correspondence — डिजिटायझेशन, व्यवस्थित Filing आणि Cloud Backup सहित व्यवस्थापन.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="section-center">
+    <div class="section-eyebrow reveal">संपर्क</div>
+    <h2 class="section-title reveal reveal-delay-1">आजच <span class="gradient-text">मोफत सल्लामसलत</span><br>बुक करा</h2>
+    <p class="section-subtitle reveal reveal-delay-2">आपल्या शाळेच्या डिजिटल प्रगतीची सुरुवात एका Call ने होते.</p>
+  </div>
+  <div class="contact-container">
+    <div class="contact-info reveal-left">
+      <h3>आमच्याशी संपर्क साधा</h3>
+      <p>शाळेच्या कोणत्याही IT गरजेसाठी आम्ही तयार आहोत. मोफत Assessment साठी आत्ताच संपर्क करा.</p>
+      <a href="tel:9689827518" class="contact-detail">
+        <div class="contact-detail-icon cdi-blue">📞</div>
+        <div class="contact-detail-text">
+          <strong>9689827518</strong>
+          Mon-Sat 9am-7pm
+        </div>
+      </a>
+      <a href="https://wa.me/919689827518" target="_blank" class="contact-detail">
+        <div class="contact-detail-icon cdi-green">💬</div>
+        <div class="contact-detail-text">
+          <strong>WhatsApp Chat</strong>
+          Instant Response Available
+        </div>
+      </a>
+      <div class="contact-detail" style="cursor:default;">
+        <div class="contact-detail-icon cdi-blue">🌐</div>
+        <div class="contact-detail-text">
+          <strong>Remote Service</strong>
+          महाराष्ट्रात कुठेही
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal-right">
+      <div id="formContent">
+        <div class="form-group" id="fg-name">
+          <label>पूर्ण नाव</label>
+          <input type="text" id="inp-name" placeholder="आपले नाव लिहा">
+          <div class="form-error">कृपया आपले नाव लिहा.</div>
+        </div>
+        <div class="form-group" id="fg-school">
+          <label>शाळेचे नाव</label>
+          <input type="text" id="inp-school" placeholder="शाळेचे नाव लिहा">
+          <div class="form-error">कृपया शाळेचे नाव लिहा.</div>
+        </div>
+        <div class="form-group" id="fg-mobile">
+          <label>मोबाईल नंबर</label>
+          <input type="tel" id="inp-mobile" placeholder="10 अंकी मोबाईल नंबर">
+          <div class="form-error">कृपया वैध मोबाईल नंबर लिहा.</div>
+        </div>
+        <div class="form-group" id="fg-msg">
+          <label>संदेश</label>
+          <textarea id="inp-msg" rows="4" placeholder="आपल्या शाळेच्या गरजा सांगा..."></textarea>
+          <div class="form-error">कृपया संदेश लिहा.</div>
+        </div>
+        <button class="form-submit" onclick="submitForm()">
+          🚀 मोफत सल्लामसलत बुक करा
+        </button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <span class="fs-icon">🎉</span>
+        <h4>धन्यवाद! अर्ज मिळाला.</h4>
+        <p>Abhijit Sonawane लवकरच आपल्याशी संपर्क साधतील. WhatsApp वरही संपर्क करू शकता.</p>
+        <br>
+        <a href="https://wa.me/919689827518" target="_blank" class="btn-primary btn-wa" style="display:inline-flex;margin-top:8px;">💬 WhatsApp वर संपर्क करा</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+   <img src="logo.png" width="200">
+    
+      </a>
+      <p>"आपल्या शाळेच्या डिजिटल प्रगतीसाठी विश्वासार्ह IT भागीदार"</p>
+      <a href="tel:9689827518" style="color:var(--blue-light);text-decoration:none;font-weight:600;font-size:0.9rem;">📞 9689827518</a>
+    </div>
+    <div class="footer-col">
+      <h4>सेवा</h4>
+      <a href="#services">UDISE+</a>
+      <a href="#services">APAAR ID</a>
+      <a href="#services">Scholarship</a>
+      <a href="#services">Shalarth</a>
+      <a href="#services">SQAAF</a>
+    </div>
+    <div class="footer-col">
+      <h4>संपर्क</h4>
+      <a href="tel:9689827518">📞 9689827518</a>
+      <a href="https://wa.me/919689827518" target="_blank">💬 WhatsApp</a>
+      <a href="#contact">📧 Inquiry Form</a>
+      <a href="#faq">❓ FAQ</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Future Dreams IT Resource. All rights reserved.</span>
+    <span>Designed by Abhijit Sonawane</span>
+    <div class="footer-social">
+      <a href="https://wa.me/919689827518" target="_blank">💬</a>
+      <a href="tel:9689827518">📞</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919689827518" target="_blank" class="wa-float">
+  <span class="wa-float-icon">💬</span>
+  <span class="wa-text">WhatsApp वर संपर्क</span>
+</a>
+
+<script>
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2000);
+});
+const glow=document.querySelector('.mouse-glow');
+
+document.addEventListener('mousemove',(e)=>{
+glow.style.left=e.clientX-250+'px';
+glow.style.top=e.clientY-250+'px';
+});
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a, button, .service-card, .faq-q').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform += ' scale(1.8)'; cursor.style.background = 'var(--green)'; ring.style.width = '50px'; ring.style.height = '50px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.background = 'var(--blue)'; ring.style.width = '36px'; ring.style.height = '36px'; });
+});
+
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+for (let i = 0; i < 60; i++) {
+  particles.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 1.5 + 0.3,
+    dx: (Math.random() - 0.5) * 0.3,
+    dy: (Math.random() - 0.5) * 0.3,
+    o: Math.random() * 0.4 + 0.1
+  });
+}
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(96, 165, 250, ${p.o})`;
+    ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0 || p.x > W) p.dx *= -1;
+    if (p.y < 0 || p.y > H) p.dy *= -1;
+  });
+  // Draw lines between close particles
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const d = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+      if (d < 120) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(37,99,235,${0.06 * (1 - d / 120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ===== NAV =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ===== MOBILE MENU =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// ===== REVEAL ON SCROLL =====
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ===== COUNTER ANIMATION =====
+function animateCount(el) {
+  const target = parseInt(el.getAttribute('data-count'));
+  if (!target) return;
+  let current = 0;
+  const inc = target / 50;
+  const timer = setInterval(() => {
+    current += inc;
+    if (current >= target) { el.textContent = target; clearInterval(timer); return; }
+    el.textContent = Math.floor(current);
+  }, 30);
+}
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animateCount(e.target); counterObs.unobserve(e.target); }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+// ===== CHART BARS =====
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const w = e.target.getAttribute('data-width');
+      e.target.style.width = w + '%';
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.chart-bar').forEach(b => barObs.observe(b));
+
+// ===== FAQ =====
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ===== SERVICE CARD MOUSE TRACKING =====
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+    const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+
+// ===== FORM VALIDATION =====
+function submitForm() {
+  let valid = true;
+  const fields = [
+    { id: 'inp-name', group: 'fg-name', check: v => v.trim().length > 1 },
+    { id: 'inp-school', group: 'fg-school', check: v => v.trim().length > 1 },
+    { id: 'inp-mobile', group: 'fg-mobile', check: v => /^[0-9]{10}$/.test(v.trim()) },
+    { id: 'inp-msg', group: 'fg-msg', check: v => v.trim().length > 5 }
+  ];
+  fields.forEach(f => {
+    const el = document.getElementById(f.id);
+    const group = document.getElementById(f.group);
+    if (!f.check(el.value)) { group.classList.add('error'); valid = false; }
+    else { group.classList.remove('error'); }
+  });
+  if (valid) {
+    const name = document.getElementById('inp-name').value;
+    const school = document.getElementById('inp-school').value;
+    const mobile = document.getElementById('inp-mobile').value;
+    const msg = document.getElementById('inp-msg').value;
+    const waMsg = `नमस्कार Abhijit Sir,%0A%0AमाझAlerts नाव: ${encodeURIComponent(name)}%0AशाळIAlerts: ${encodeURIComponent(school)}%0AMobile: ${mobile}%0A%0AMessage: ${encodeURIComponent(msg)}`;
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => { window.open(`https://wa.me/919689827518?text=${waMsg}`, '_blank'); }, 500);
+  }
+}
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
